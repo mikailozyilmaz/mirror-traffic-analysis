@@ -53,25 +53,10 @@
 > Aşağıdaki üç sanal makine VMware Fusion üzerinde, aynı izole ağda
 > (172.16.184.0/24) çalışmaktadır.
 
-+----------------------+-----------------------+-----------------------+
-| Makine               | IP Adresi             | Rol                   |
-+======================+=======================+=======================+
-| Kali Linux           | 172.16.184.100        | Saldırgan -- Nmap     |
-|                      |                       | taraması ve FTP       |
-| (Saldırgan)          |                       | bağlantısı            |
-+----------------------+-----------------------+-----------------------+
-| Ubuntu Server        | 172.16.184.129        | Hedef -- vsftpd FTP   |
-|                      |                       | servisi aktif         |
-| (Kurban)             |                       |                       |
-+----------------------+-----------------------+-----------------------+
-| Ubuntu Server        | 172.16.184.131        | Dinleyici -- tshark   |
-|                      |                       | ile trafik yakalama   |
-| (Monitor)            |                       |                       |
-+----------------------+-----------------------+-----------------------+
 
 **2.2 Trafik Akış Diyagramı**
 
-![](images/image1.png){width="6.5in" height="2.4784722222222224in"}
+![](image1.png)
 
 3.  **Trafik Yansıtma Kurulumu**
 
@@ -148,8 +133,7 @@ remote 172.16.184.129 local 172.16.184.131 ttl 255
 > Kali makinesinden kurban makinesine yönelik servis keşif taraması
 > gerçekleştirilmesi:
 >
-> ![](images/image2.png){width="5.8661340769903765in"
-> height="1.5684208223972003in"}
+> ![](image2.png)
 >
 > Tarama sonucunda kurban makinesinde iki açık port tespit ettik.
 >
@@ -161,8 +145,7 @@ remote 172.16.184.129 local 172.16.184.131 ttl 255
 > Kali makinesinden kurban makinesine FTP bağlantı kurup, kullanıcı adı
 > ve şifre gönderdik:
 >
-> ![](images/image3.png){width="3.8870614610673666in"
-> height="2.345793963254593in"}
+> ![](image3.png)
 >
 > FTP protokolü, kimlik bilgilerini düz metin (cleartext) olarak iletir.
 > Bu nedenle ağ üzerinde konumlanmış bir dinleyici bu bilgileri
@@ -188,8 +171,7 @@ sudo tshark -r /tmp/capture.pcap
 
 > Aşağıdaki kritik FTP paketleri tespit edilmiştir.
 >
-> ![](images/image4.png){width="6.554329615048119in"
-> height="1.4435454943132109in"}
+> ![](image4.png)
 
 3.  **Zararlı Aktivite Tespiti**
 
