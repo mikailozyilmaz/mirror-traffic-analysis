@@ -53,6 +53,7 @@
 > Aşağıdaki üç sanal makine VMware Fusion üzerinde, aynı izole ağda
 > (172.16.184.0/24) çalışmaktadır.
 
+![](table.png)
 
 **2.2 Trafik Akış Diyagramı**
 
